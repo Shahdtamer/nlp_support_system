@@ -115,6 +115,4 @@ Includes:
 - Improve dataset balancing
 
 
-## 📄 License
 
-This project is for educational purposes.
