@@ -1,0 +1,47 @@
+
+Evaluation Report - Model Comparison (RNN vs LSTM)
+
+1. Overview
+This report compares two sequence models trained on the same text classification dataset:
+- Simple RNN Classifier
+- LSTM Classifier
+
+Both models were evaluated using:
+- Training Loss
+- Validation Loss
+- Validation Accuracy
+
+2. RNN Model Performance
+- Training Loss: ~1.38 - 1.47 (unstable, slow learning)
+- Validation Loss: ~1.38 - 1.44
+- Validation Accuracy: ~0.23 - 0.45 (low and unstable)
+
+Observations:
+- The RNN struggles with long-term dependencies.
+- Performance is unstable across epochs.
+- Limited improvement with training.
+
+3. LSTM Model Performance
+- Training Loss: decreased from ~1.39 to ~0.48
+- Validation Loss: decreased from ~1.38 to ~0.63-0.67
+- Validation Accuracy: improved significantly up to ~0.73
+
+Observations:
+- LSTM shows stable convergence.
+- Better handling of sequential dependencies.
+- Significantly higher accuracy compared to RNN.
+
+4. Comparison Summary
+
+Metric            | RNN        | LSTM
+------------------|------------|---------
+Final Accuracy    | ~0.40      | ~0.73
+Stability         | Low        | High
+Loss Convergence  | Poor       | Good
+Sequence Memory   | Weak       | Strong
+
+5. Conclusion
+LSTM outperforms RNN in all key metrics due to its ability to capture long-term dependencies using gating mechanisms (input, forget, output gates). RNN suffers from vanishing gradient issues, leading to weaker performance.
+
+Recommendation:
+Use LSTM or more advanced architectures (e.g., Transformers) for better contextual understanding tasks.

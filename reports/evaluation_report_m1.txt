@@ -1,0 +1,98 @@
+Overview
+
+This project implements a Natural Language Processing (NLP) pipeline to classify support tickets into categories such as:
+
+Technical Bug
+Feature Request
+Billing Issue
+Account Issue
+Pipeline Summary
+
+1. Data Loading
+
+Dataset loaded from: data/raw_tickets.csv
+Custom functions used: load_data(), preprocess_data()
+
+2. Preprocessing
+
+Cleaned text stored in processed_text
+Labels stored in category
+
+3. Train-Test Split
+
+80% training / 20% testing
+random_state = 42 for reproducibility
+
+4. Label Encoding
+
+Labels converted to numeric form using LabelEncoder
+Model 1: TF-IDF + Logistic Regression
+
+Steps:
+
+Convert text into TF-IDF vectors
+Train Logistic Regression classifier
+
+Advantages:
+
+Simple and fast
+Strong baseline for text classification
+Performs well on small datasets
+
+Limitations:
+
+Ignores word order and deeper semantics
+Produces sparse vectors
+Model 2: Word2Vec + Logistic Regression
+
+Steps:
+
+Train Word2Vec on training data
+Represent each sentence using average word embeddings
+Train Logistic Regression
+
+Advantages:
+
+Captures semantic meaning of words
+Dense vector representation
+
+Limitations:
+
+Averaging removes context
+Small dataset → weak embeddings
+Evaluation Metrics
+Accuracy Score
+Classification Report (Precision, Recall, F1-score)
+Observations
+TF-IDF is expected to outperform Word2Vec on small datasets
+Word2Vec performance is limited due to lack of training data
+Key Issues Identified
+Small dataset size (~100 samples)
+Synthetic and clean text (not realistic)
+Word2Vec trained on limited corpus
+Recommendations
+1. Improve Dataset
+Apply data augmentation (synonyms, back translation)
+Add noisy, real-world text (typos, short messages)
+2. Improve TF-IDF
+Use n-grams → ngram_range=(1,2)
+Remove very rare/common words
+3. Improve Word2Vec
+Use pre-trained embeddings (GloVe / FastText)
+Increase dataset size
+4. Model Improvements
+Try Naive Bayes
+Try SVM
+Tune hyperparameters (e.g., C, max_iter)
+5. Validation
+Use cross-validation instead of a single split
+Conclusion
+
+The implementation successfully builds two baseline models.
+TF-IDF + Logistic Regression is the strongest baseline for this dataset.
+
+Future improvements should focus on:
+
+Increasing dataset size
+Enhancing text realism
+Using stronger embeddings
